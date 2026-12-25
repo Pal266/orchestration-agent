@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Monitor</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+<header><div class="wrap"><strong><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#33e1ba"/><path d="M4 17h6l4-10 5 18 3-8h6" stroke="#092e32" stroke-width="2.4" fill="none"/></svg>Agent Monitor</strong><span id="live" role="status">Завантаження…</span></div></header>
+<main class="wrap">
+<div id="warning" role="alert"></div>
+<h1>Огляд агентів</h1>
+<p>Локальний моніторинг · Лише перегляд</p>
+<section id="cards"></section>
+<article>
+<nav><button id="models" aria-pressed="true">Моделі</button><button id="permissions" aria-pressed="false">Дозволи</button></nav>
+<div id="tools">
+<input id="search" type="search" placeholder="Пошук моделі або правила" aria-label="Пошук моделі або правила">
+<select id="provider" aria-label="Агент"><option value="">Усі агенти</option><option value="codex">Codex CLI</option><option value="claude">Claude Code</option></select>
+<select id="status" aria-label="Стан"><option value="">Усі стани</option><option value="busy">Зайняті</option><option value="free">Вільні</option><option value="unknown">Невідомі</option></select>
+</div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p id="empty"></p>
+</article>
+<p id="note"></p>
+<details><summary>Як підключити агента?</summary>
+<p>Запустіть Codex CLI або Claude Code на цьому ПК. Панель читає журнали за останню добу в ~/.codex/sessions і ~/.claude/projects та локальні налаштування. Для правил конкретного проєкту запустіть монітор із параметром --project і шляхом до папки. Вхід до облікового запису й доступність моделі не перевіряються.</p></details>
+</main></html>
